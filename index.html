@@ -155,6 +155,31 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--
 .legend i{width:12px;height:12px;border-radius:3px;display:block}
 .note{font-size:14px;color:#6b4f54;margin-top:14px}
 
+/* GANADORES */
+.wstats{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 6px}
+.wstats div{background:var(--suave);border-radius:12px;padding:14px 18px;min-width:170px;border-left:4px solid var(--naranja)}
+.wstats b{display:block;font-size:32px;font-weight:900;color:var(--guinda);line-height:1}
+.wstats span{font-size:13px;color:#6b4f54}
+.wbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:22px 0 20px}
+.wbar .tabs{margin:0}
+.wsel select{font-family:inherit;font-size:15px;padding:10px 12px;border:2px solid var(--linea);border-radius:10px;background:#fff;color:var(--tinta);max-width:100%}
+.wcard{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:6px;border-top:5px solid var(--naranja)}
+.wcard.dest{border-top-color:var(--gris)}
+.medal{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--naranja);color:var(--guinda-dd);margin-bottom:4px}
+.wcard.dest .medal{background:#ECE7E5;color:#5c4a4d}
+.wcard h4{font-size:17px;font-weight:800;line-height:1.3;color:var(--guinda-dd)}
+.wcard .prog{font-weight:700;color:var(--guinda);font-size:14px}
+.wcard .mat{font-size:14px;color:#6b4f54}
+.wcard .team{font-size:14px;color:#4a3236;border-top:1px dashed var(--linea);padding-top:10px;margin-top:auto}
+.podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.pod{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:22px;border-top:6px solid var(--c)}
+.pod .place{font-size:42px;font-weight:900;color:var(--guinda);line-height:1}
+.pod .place small{font-size:16px;font-weight:800;margin-left:6px;color:#6b4f54}
+.pod ul{list-style:none;margin-top:14px}
+.pod li{padding:10px 0;border-top:1px solid var(--linea)}
+.pod li b{display:block;font-size:15px}
+.pod li span{font-size:13px;color:#6b4f54}
+
 /* ENCUESTA */
 .survey{position:relative;overflow:hidden;background:var(--guinda-dd);color:#fff;border-radius:20px;padding:48px 32px;text-align:center}
 .survey h2{color:#fff}
@@ -194,6 +219,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding
       <li><a href="#convocatoria">Convocatoria</a></li>
       <li><a href="#registro">Registro</a></li>
       <li><a href="#agenda">Agenda</a></li>
+      <li><a href="#ganadores">Ganadores</a></li>
       <li><a href="#encuesta">Encuesta</a></li>
       <li><a class="cta" href="#registro">Registra tu proyecto</a></li>
     </ul>
@@ -323,6 +349,25 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding
     <div class="tabs" role="tablist" id="tabs" aria-label="Días del evento"></div>
     <div id="dayPanel" role="tabpanel"></div>
     <p class="note">El programa puede ajustarse; esta es la versión vigente. Última actualización: 27 de noviembre de 2026.</p>
+  </div>
+</section>
+
+<!-- GANADORES -->
+<section id="ganadores">
+  <div class="wrap">
+    <div class="eyebrow">Premiación</div>
+    <h2>Ganadores <span class="serif">TECO Week 2026</span></h2>
+    <p class="lead">Proyectos reconocidos en la Winter Edition 2026. ¡Felicidades a todos los equipos y a sus profesores!</p>
+    <div class="wstats">
+      <div><b>16</b><span>Presentación de proyectos de clase</span></div>
+      <div><b>16</b><span>Modalidad cartel</span></div>
+      <div><b>9</b><span>Alumnos premiados en el Concurso de Integrales</span></div>
+    </div>
+    <div class="wbar">
+      <div class="tabs" role="tablist" id="wTabs" aria-label="Categorías de premiación"></div>
+      <label class="wsel" id="wSelWrap"><span style="position:absolute;left:-9999px">Filtrar por programa</span><select id="wSel"></select></label>
+    </div>
+    <div id="wOut" role="tabpanel"></div>
   </div>
 </section>
 
@@ -486,6 +531,80 @@ AGENDA.forEach((d,i)=>{
   tabs.appendChild(b);
 });
 let start=AGENDA.findIndex(d=>d.iso===todayISO); render(start<0?0:start);
+
+// ===== GANADORES (editar aquí) =====  r:1 = 1er lugar · r:"D" = participación destacada
+const PRES=[
+ {p:"Relación entre la exposición a publicidad en redes sociales y las compras no planeadas",m:"Muestreo inferencial",r:1,pr:"Actuaría y Ciencia de Datos",a:["Alessandra Monterrubio Blas","Daniela Karina Servín Soto"]},
+ {p:"Robot de RCP de bajo costo (OCELO-R1)",m:"Fundamentos de Programación",r:1,pr:"Ing. Electrónica Biomédica",a:["Raúl Brambila Guzmán","Mariana Alejandra García Cortés","Xiomara Anguiano Tejeda","Carla Teresa González González"]},
+ {p:"Carrito de LEGO programado por medio de Python (3P y Cielo)",m:"Programación Orientada a Objetos",r:1,pr:"Ing. en Tecnologías Automotrices",a:["Paloma Vidal Jimenez Lopez","Dan Pierre Nicolás Díaz","Andrés Julián Calderon Paloma","Cielo Día Cardenas"]},
+ {p:"Carrera de autos de LEGO con programación orientada a objetos (LPT)",m:"Programación Orientada a Objetos",r:1,pr:"Ing. en Tecnologías Automotrices",a:["Santiago Rea Loizaga Corcuera","Irvin Valenzuela Serna","Javier González Barrios","Yael Lozano González"]},
+ {p:"Drone X",m:"Laboratorio de Manufactura",r:1,pr:"Ing. Mecatrónica",a:["Gael Cortés Castillón","Leonardo Daniel Zárate Rodríguez","Brandom Uriel García Ruelas","Isaac Carranza González","Farid Alejandro Serrano Gómez"]},
+ {p:"Dron delivery",m:"Laboratorio de Manufactura",r:1,pr:"Ing. Mecatrónica",a:["David Carrillo Maldonado","Erick Berman Guzman","Fernando Espinoza Bolaños","Josafat Tadeo Solis García"]},
+ {p:"Ergovision AI",m:"Ergonomía y Salud Ocupacional",r:1,pr:"Ing. Industrial y en Sistemas",a:["Alma Cristina Alvarez Bratu","Ana Laura Ruiz Pacheco","Maria Luisa Mata Herrera","Melissa Medina Mendoza"]},
+ {p:"Espacio Libre Pilates",m:"Diseño de procesos, productos y servicios basados en innovación tecnológica",r:1,pr:"Ing. en Innovación y Gestión Empresarial",a:["Regina Zepeda Siordia","Joshua Ortega Lopez","Alfonso Valenzuela Medina"]},
+ {p:"Petalichi",m:"Diseño de procesos, productos y servicios basados en innovación tecnológica",r:1,pr:"Ing. en Innovación y Gestión Empresarial",a:["María Fernanda Borrego Cambuston","Sebastián Fernández Moreno","Silvana Sanjuanita Aguilar"]},
+ {p:"Bioproceso integrado para la producción y recuperación de fitasa AppA en <i>Escherichia coli</i>",m:"Ingeniería de las Bioseparaciones",r:1,pr:"Ing. en Biotecnología",a:["Noé Uriel Bautista Fernández","Shariam Guadalupe Ojeda Reyes","Valeria Núñez Suárez"]},
+ {p:"Producción de PHA mediante <i>Cupriavidus necator</i> para la producción y recuperación de PHB con aplicación en la encapsulación de principios activos para bioinsumos",m:"Ingeniería de las Bioseparaciones",r:"D",pr:"Ing. en Biotecnología",a:["Camila Alexandra Alemán Luna","Sofía Jaime Vargas","Estefani Flores Rodríguez","Ana Paula Torres Seifert","Juan Pablo Gutierrez Ulloa"]},
+ {p:"Propuesta preliminar del diseño de un bioproceso para la producción de un anticuerpo monoclonal anti-TSLP como molécula candidata para el tratamiento del asma grave no controlada mediante células CHO",m:"Ingeniería de las Bioseparaciones",r:"D",pr:"Ing. en Biotecnología",a:["Kaira Denisse Aguirre Álvarez","Roma Itzel Meillón Román","Yanick Kuri García Ramírez","Santiago Martín Bravo"]},
+ {p:"Enerjelly",m:"Tópicos Selectos de Biotecnología de Alimentos",r:1,pr:"Ing. en Alimentos y Negocios",a:["Valentina Guzmán Guerrero"]},
+ {p:"Beer crackers",m:"Tecnología de Alimentos Funcionales",r:1,pr:"Ing. en Alimentos y Negocios",a:["Patricia González Montes"]},
+ {p:"BobPop",m:"Desarrollo de Productos Alimenticios",r:1,pr:"Ing. en Alimentos y Negocios",a:["Tania de la Torre Castro"]},
+ {p:"Electrocardiógrafo basado en un FPGA",m:"Sistemas Digitales y Equipo Médico I",r:1,pr:"Ing. Electrónica Biomédica",a:["Jesus Valenzuela Ortega","Santiago Elihu Esparza Hernandez","Carlos Arellano Gonzalez","Sebastian Garcia Sanchez","David Suarez Alvarez"]}
+];
+const CART=[
+ {p:"Efecto del pH y tamaño de los poros de la matriz extracelular en la liberación de fármaco de hidrogeles para la regeneración de heridas y células epiteliales",m:"Bioquímica y Química Analítica",r:1,pr:"Químico Farmacéutico Biólogo",a:["Mariana Sahagun Romo","Enya Guzman Esparza","Emmanuel Montalvo Sandoval"]},
+ {p:"Análisis de microambiente por recubrimiento a base de antocianina",m:"Bioquímica",r:1,pr:"Ing. en Biotecnología",a:["Natalia Carolina Fernández Sánchez","Óscar Alejandro Cisneros Chávez","Leonardo Félix Michel","Samantha Nicole Nuño Méndez"]},
+ {p:"Perlas de alginato de sodio como sistema de liberación controlada de nutrientes y agua en la agricultura",m:"Introducción al Laboratorio",r:"D",pr:"Químico Farmacéutico Biólogo",a:["Leslie Michel Vizcarra Jiménez","Ada Paulina Rodríguez Zárate","Iliana Valentina Núñez Sandoval"]},
+ {p:"Prospección biotecnológica: actividad antifúngica de sobrenadantes de <i>Bacillus velezensis</i> para el biocontrol de fitopatógenos",m:"Investigación Temprana",r:"D",pr:"Ing. en Biotecnología",a:["Brittisa Cattleya Montes Peña"]},
+ {p:"AguaFresh: evaluación de la línea de envasado automática",m:"Estudio del Trabajo",r:1,pr:"Ing. Industrial y en Sistemas",a:["Victoria Ayon Morfin","Diego Alejandro Padilla Zaragoza","Alejandra Quirós Quiroz","Marcelo De Alba Castellanos","Roberto Alfonso Bernal del Castillo","Felix Sebastian Olachea Del Palacio","Nicolás Ayala López"]},
+ {p:"Tiempo óptimo",m:"Estudio del Trabajo",r:1,pr:"Ing. Industrial y en Sistemas",a:["Benjamín Jiménez Cortés","Hazael Arreola López","Miguel Ángel Pedroza","Luiz Saúl Velasco Méndez","Cruz Enrique Fonseca Pérez"]},
+ {p:"Drone X",m:"Laboratorio de Manufactura",r:1,pr:"Ing. Mecatrónica",a:["Gael Cortés Castillón","Leonardo Daniel Zárate Rodríguez","Isaac Carranza González","Brandom Uriel García Ruelas","Farid Alejandro Serrano Gómez"]},
+ {p:"Conteo de pasos",m:"Fundamentos de Programación",r:1,pr:"Ing. Electrónica Biomédica",a:["Anakaren García Espinoza","Sofia Castro Espinoza","Neith Maritey Lechuga Maldonado","Alexa Xcaret Aparicio Camacho"]},
+ {p:"Administrador de respaldos de red",m:"Programación Orientada a Objetos y Redes I",r:1,pr:"Ing. en Creación de Videojuegos",a:["Hannia Itzel Benoit Alvarez","Ari Nuñez Ramirez"]},
+ {p:"Mini controladora de red con IA",m:"Redes II y Aprendizaje Máquina",r:1,pr:"Ing. de Software y Minería de Datos",a:["Daniela Abarca Sepulveda","Daniela Rodríguez Barrera","Elizabeth Vizcarra Copado","Joshua Gabriel Ortiz Martínez","Fernando Imanol Bañuelos Delgado"]},
+ {p:"Diseño de reabastecimiento segmentado y rápido para lanzamientos de Bath &amp; Body Works",m:"Fundamentos de la investigación científica aplicada a la ingeniería industrial",r:1,pr:"Ing. Industrial y en Sistemas",a:["Iridia Rebeca López Hernández","Ivanna Villegas Chávez","María José Álvarez Camarillo"]},
+ {p:"Apósitos inteligentes: desarrollo de un biomaterial que cambia de color según el pH",m:"Química con Laboratorio",r:1,pr:"Ing. Electrónica Biomédica",a:["Raúl Brambila Guzmán","Nahomi Mailyn Bernardino Gómez","Leonardo Muñóz Zamora","Xiomara Anguiano Tejeda"]},
+ {p:"Verification of Electromagnetic Theory in Transmission Lines",m:"Teoría Electromagnética",r:1,pr:"Ing. Mecatrónica",a:["Martha Jimena Parra Ramírez","Claudia Mariana de Hita Vega","Michelle Miklautsch Carrillo","Emiliano Larios Barón","Daniel Alejandro Domínguez Zárate"]},
+ {p:"Diagnóstico de fallas y mantenimiento predictivo de tomografía Toshiba Aquilion 16 mediante análisis de artefactos en imágenes DICOM",m:"Equipo Médico II",r:1,pr:"Ing. Electrónica Biomédica",a:["Chelsea Nicole Merryman Gonzalez","Leonardo Velazco Alvarez","Gustavo Briseño Reyes","Maria Zuleyka Cano Guitron"]},
+ {p:"Aracnobot: cinemática bidimensional de una tarántula",m:"Biomecánica",r:1,pr:"Ing. Electrónica Biomédica",a:["Luis Ivan Limon Ramirez","Abigail Madai Gonzalez Lazaro","Mariana Montserrat Aguilar Zepeda","Diana Sophia Wilson Morales"]},
+ {p:"V2V Motorsport",m:"IoT",r:1,pr:"Ing. en Tecnologías Automotrices",a:["Joshua Chavez Montero"]}
+];
+const INTEG=[
+ {l:"1°",t:"lugar",c:"#EF8903",a:[["Gadiel Josué Ávalos Rios","Actuaría y Ciencia de Datos"],["Allan Emiliano Rubalcaba Mendoza","Actuaría y Ciencia de Datos"],["Luis Fernando Alatorre Ramírez","Actuaría y Ciencia de Datos"]]},
+ {l:"2°",t:"lugar",c:"#979795",a:[["Esteban Joya Chia","Actuaría y Ciencia de Datos"],["Ashley Andrea Alarcón Lima","Actuaría y Ciencia de Datos"],["Samantha Hernandez Pascual","Actuaría y Ciencia de Datos"]]},
+ {l:"3°",t:"lugar",c:"#B0703A",a:[["Nicolas Montaño Gil","Ing. en Tecnologías Automotrices"],["Christopher Risso Gonzalez","Ing. en Tecnologías Automotrices"],["Mauricio Pérez Sampieri","Ing. Civil"]]}
+];
+// ===== FIN GANADORES =====
+(function(){
+  const CATS=[{n:"Presentación",s:"Proyectos de clase",d:PRES},{n:"Cartel",s:"Modalidad cartel",d:CART},{n:"Integrales",s:"Concurso de cálculo",d:null}];
+  const tabsW=document.getElementById('wTabs'),sel=document.getElementById('wSel'),selW=document.getElementById('wSelWrap'),out=document.getElementById('wOut');
+  let cat=0,prog='';
+  const card=x=>'<article class="wcard'+(x.r===1?'':' dest')+'"><span class="medal">'+(x.r===1?'🏆 1er lugar':'⭐ Participación destacada')+'</span><h4>'+x.p+'</h4><div class="prog">'+x.pr+'</div><div class="mat">'+x.m+'</div><div class="team">'+x.a.join(' · ')+'</div></article>';
+  function draw(){
+    [...tabsW.children].forEach((b,j)=>b.setAttribute('aria-selected',j===cat));
+    const c=CATS[cat];
+    if(!c.d){
+      selW.style.display='none';
+      out.innerHTML='<div class="podium">'+INTEG.map(g=>'<div class="pod" style="--c:'+g.c+'"><div class="place">'+g.l+'<small>'+g.t+'</small></div><ul>'+g.a.map(s=>'<li><b>'+s[0]+'</b><span>'+s[1]+'</span></li>').join('')+'</ul></div>').join('')+'</div><p class="note">Concurso de Integrales del Departamento de Ciencias Básicas.</p>';
+      return;
+    }
+    selW.style.display='';
+    const progs=[...new Set(c.d.map(x=>x.pr))].sort((a,b)=>a.localeCompare(b,'es'));
+    if(!progs.includes(prog)) prog='';
+    sel.innerHTML='<option value="">Todos los programas ('+c.d.length+')</option>'+progs.map(p=>'<option value="'+p+'"'+(p===prog?' selected':'')+'>'+p+'</option>').join('');
+    const list=c.d.filter(x=>!prog||x.pr===prog).slice().sort((a,b)=>(a.r===1?0:1)-(b.r===1?0:1));
+    out.innerHTML='<div class="grid g3">'+list.map(card).join('')+'</div>';
+  }
+  CATS.forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.className='tab';b.setAttribute('role','tab');
+    b.innerHTML='<b>'+c.n+'</b><span>'+c.s+'</span>';
+    b.onclick=()=>{cat=i;draw()};
+    tabsW.appendChild(b);
+  });
+  sel.onchange=()=>{prog=sel.value;draw()};
+  draw();
+})();
 
 // encuesta
 (function(){
